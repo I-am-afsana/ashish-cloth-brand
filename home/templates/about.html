@@ -1,0 +1,26 @@
+
+{% extends 'base.html' %}
+{% block title %}About Us | Ashish{% endblock %}
+
+{% block content %}
+<section class="about-page">
+    <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900" alt="Fashion">
+    </div>
+
+    <div class="about-text">
+        <p class="small-heading">OUR STORY</p>
+        <h1>Fashion With<br>A Purpose.</h1>
+        <p>
+            Welcome to Ashish Clothing Brand, where fashion meets confidence.
+            We believe that every outfit tells a story and every individual
+            deserves to feel comfortable and stylish.
+        </p>
+        <p>
+            Our collection brings together modern trends, everyday essentials
+            and timeless designs.
+        </p>
+        <a href="{% url 'shop' %}" class="btn">DISCOVER OUR COLLECTION</a>
+    </div>
+</section>
+{% endblock %}

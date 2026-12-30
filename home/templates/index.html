@@ -1,0 +1,92 @@
+
+{% extends 'base.html' %}
+{% block title %}Ashish | Fashion Store{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-text">
+        <p class="small-heading">THE NEW SEASON COLLECTION</p>
+        <h1>Wear Your<br>Own Story.</h1>
+        <p>Discover timeless fashion, modern silhouettes and everyday elegance.</p>
+        <a href="{% url 'shop' %}" class="btn">SHOP COLLECTION →</a>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900" alt="Fashion collection">
+    </div>
+</section>
+
+<section class="category-section">
+    <div class="section-heading">
+        <p>EXPLORE YOUR STYLE</p>
+        <h2>Shop By Category</h2>
+    </div>
+
+    <div class="category-grid">
+        <a href="{% url 'shop' %}?category=Women" class="category-card">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Women">
+            <h3>WOMEN</h3>
+        </a>
+        <a href="{% url 'shop' %}?category=Men" class="category-card">
+            <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=600" alt="Men">
+            <h3>MEN</h3>
+        </a>
+        <a href="{% url 'shop' %}?category=Kids" class="category-card">
+            <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600" alt="Kids">
+            <h3>KIDS</h3>
+        </a>
+    </div>
+</section>
+
+<section class="products-section">
+    <div class="section-heading">
+        <p>HANDPICKED FOR YOU</p>
+        <h2>Trending Now</h2>
+    </div>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <a href="{% url 'shop' %}">
+                <img src="{{ product.image_url }}" alt="{{ product.name }}">
+            </a>
+            <div class="product-info">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.category }}</p>
+                <strong>₹{{ product.price }}</strong>
+                {% if product.old_price %}
+                    <del>₹{{ product.old_price }}</del>
+                {% endif %}
+
+                <div class="product-actions">
+                    <a href="{% url 'add_wishlist' product.id %}">♡</a>
+                    <form method="POST" action="{% url 'add_cart' product.id %}">
+                        {% csrf_token %}
+                        <select name="size">
+                            {% for size in product.sizes %}
+                            {% endfor %}
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M" selected>M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                        <button type="submit">ADD TO BAG</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="empty">No products available. Add products from Django Admin.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="promo">
+    <p>ASHISH EXCLUSIVE</p>
+    <h2>Fashion That Feels Like You.</h2>
+    <a href="{% url 'shop' %}" class="btn">EXPLORE MORE</a>
+</section>
+
+{% endblock %}

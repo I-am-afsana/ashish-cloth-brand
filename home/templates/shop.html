@@ -1,0 +1,56 @@
+
+{% extends 'base.html' %}
+{% block title %}Shop | Ashish Clothing{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <p>FIND YOUR PERFECT LOOK</p>
+    <h1>Our Collection</h1>
+</section>
+
+<div class="filter-bar">
+    <a href="{% url 'shop' %}">All</a>
+    <a href="?category=Women">Women</a>
+    <a href="?category=Men">Men</a>
+    <a href="?category=Kids">Kids</a>
+    <a href="?category=Accessories">Accessories</a>
+</div>
+
+<section class="products-section">
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+            <div class="product-info">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.category }}</p>
+                <strong>₹{{ product.price }}</strong>
+                {% if product.old_price %}
+                    <del>₹{{ product.old_price }}</del>
+                {% endif %}
+
+                <a class="wishlist-button" href="{% url 'add_wishlist' product.id %}">♡ Add Wishlist</a>
+
+                <form method="POST" action="{% url 'add_cart' product.id %}">
+                    {% csrf_token %}
+                    <label>Choose Size</label>
+                    <select name="size" required>
+                        {% for size in product.sizes %}
+                        {% endfor %}
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M" selected>M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button class="add-button" type="submit">ADD TO BAG</button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <p>No products found.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
